@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loan EMI Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f9fc;
+      color: #20232a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.12);
+      padding: 32px;
+      width: min(420px, 90vw);
+    }
+    .card h1 {
+      margin-top: 0;
+      font-size: 1.8rem;
+      margin-bottom: 16px;
+    }
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    input,
+    button {
+      width: 100%;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      border-radius: 10px;
+      border: 1px solid #dfe3e8;
+      font-size: 1rem;
+      box-sizing: border-box;
+    }
+    button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    button:hover {
+      background: #1d4ed8;
+    }
+    .result {
+      padding: 18px;
+      border-radius: 12px;
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      font-weight: 700;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Loan EMI Calculator</h1>
+    <label for="principal">Loan amount (₹)</label>
+    <input id="principal" type="number" min="0" value="100000" />
+
+    <label for="rate">Annual interest rate (%)</label>
+    <input id="rate" type="number" min="0" step="0.01" value="7" />
+
+    <label for="years">Loan duration (years)</label>
+    <input id="years" type="number" min="1" value="5" />
+
+    <button id="calculate">Calculate EMI</button>
+
+    <div id="result" class="result">Enter values and click Calculate</div>
+  </div>
+
+  <script>
+    function calculateEmi(principal, annualRate, years) {
+      const monthlyRate = annualRate / (12 * 100);
+      const months = years * 12;
+      return (
+        (principal * monthlyRate * Math.pow(1 + monthlyRate, months)) /
+        (Math.pow(1 + monthlyRate, months) - 1)
+      );
+    }
+
+    const principalInput = document.getElementById('principal');
+    const rateInput = document.getElementById('rate');
+    const yearsInput = document.getElementById('years');
+    const resultDiv = document.getElementById('result');
+    const button = document.getElementById('calculate');
+
+    button.addEventListener('click', () => {
+      const principal = Number(principalInput.value);
+      const annualRate = Number(rateInput.value);
+      const years = Number(yearsInput.value);
+      if (!principal || !annualRate || !years) {
+        resultDiv.textContent = 'Please enter valid values for all fields.';
+        return;
+      }
+      const emi = calculateEmi(principal, annualRate, years);
+      resultDiv.textContent = `Monthly EMI: ₹${emi.toFixed(2)}`;
+    });
+  </script>
+</body>
+</html>
